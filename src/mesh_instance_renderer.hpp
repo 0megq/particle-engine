@@ -301,6 +301,8 @@ class MeshInstanceRenderer {
         void renderParticles(const std::vector<Particle> &particles) {
             std::vector<raylib::Matrix> transforms;
             std::vector<raylib::Color> colors;
+            transforms.reserve(particles.size());
+            colors.reserve(particles.size());
             for (const auto &particle : particles){
                 auto scaleMatrix = raylib::Matrix::Scale(particle.radius, particle.radius, particle.radius);
                 auto translateMatrix = raylib::Matrix::Translate(particle.posCur.x, particle.posCur.y, particle.posCur.z);
